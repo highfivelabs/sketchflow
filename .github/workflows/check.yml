@@ -18,21 +18,4 @@ jobs:
       # ubuntu-latest has Google Chrome installed; the checks use it as users do.
       - run: npm run check
       # The examples' SVG and HTML are current (docs.md).
-      - name: TEMP diff the deploy SVG rendered here against the committed one
-        if: always()
-        run: |
-          node bin/sketchflow.js examples/deploy/deploy.flow.yaml --formats svg --out /tmp/r >/dev/null
-          python3 - <<'PY'
-          import re
-          a=open("examples/deploy/deploy.svg").read(); b=open("/tmp/r/deploy.svg").read()
-          print(len(a), len(b))
-          ta=re.split(r'(?<=>)', a); tb=re.split(r'(?<=>)', b)
-          print("tags", len(ta), len(tb))
-          n=0
-          for x,y in zip(ta,tb):
-              if x!=y:
-                  n+=1
-                  if n<=25: print("-", x[:300]); print("+", y[:300])
-          print("differing tags:", n)
-          PY
       - run: node bin/sketchflow.js examples/*/*.flow.yaml --check

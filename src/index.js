@@ -59,7 +59,7 @@ export async function render(flowPath, opts = {}) {
       const file = `${outBase}.${ext}`;
       if (!opts.check) { fs.writeFileSync(file, data); written.push(file); return; }
       if (!fs.existsSync(file)) stale.push({ file, why: "missing" });
-      else if (fs.readFileSync(file, "utf8") !== data) stale.push({ file, why: "out of date" });
+      else if (!alike(fs.readFileSync(file, "utf8"), data)) stale.push({ file, why: "out of date" });
     };
     if (formats.includes("svg")) write("svg", svg + "\n");
     if (formats.includes("html")) write("html", player(svg, flow.title));
@@ -109,6 +109,18 @@ export async function render(flowPath, opts = {}) {
     await b.close();
   }
   return { files: written, stale };
+}
+
+// Two renders of a flow are alike when they differ only by the fraction of
+// a pixel by which text measures differently from one platform to another:
+// every word and mark the same, every number within 1.5 (within 0.005 for
+// numbers under 2, such as key times and opacities) (cli.md R10).
+export function alike(a, b) {
+  const num = /-?\d+(?:\.\d+)?/g;
+  const [ta, tb] = [a.split(num), b.split(num)];
+  if (ta.length !== tb.length || ta.some((t, i) => t !== tb[i])) return false;
+  const [na, nb] = [a.match(num) ?? [], b.match(num) ?? []];
+  return na.every((x, i) => Math.abs(x - nb[i]) <= (Math.abs(+x) < 2 ? 0.005 : 1.5));
 }
 
 function readText(p, missing) {
