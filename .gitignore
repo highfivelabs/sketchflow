@@ -1,3 +1,6 @@
 node_modules/
 *.log
 .DS_Store
+
+# Local git worktrees: highfivelabs/workspace rule (HFL-862).
+/.worktrees/
