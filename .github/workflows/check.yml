@@ -17,3 +17,14 @@ jobs:
       - run: sudo apt-get install -y -q gifski || cargo install --locked gifski
       # ubuntu-latest has Google Chrome installed; the checks use it as users do.
       - run: npm run check
+      # The examples' SVG and HTML are current (docs.md).
+      - run: node bin/sketchflow.js examples/*/*.flow.yaml --check
+  # The Action itself, as another repository uses it (docs.md R2).
+  action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          flows: examples

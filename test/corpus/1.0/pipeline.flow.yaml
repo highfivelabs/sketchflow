@@ -1,0 +1,25 @@
+# A change on its way to production: a path through three shapes, a hop
+# with no arrow routed by via, notes kept to the end, a title and draw-in.
+scene: pipeline.excalidraw
+title: A change on its way to production
+draw: true
+formats: [svg, html]
+steps:
+  - zoom: all
+    caption: A developer pushes; CI builds the change and stores the image.
+    flows:
+      - {path: [dev, ci, registry], label: v42}
+    write:
+      - {at: registry, text: "v42 stored", side: top, keep: true}
+  - zoom: [registry, staging]
+    caption: Staging pulls the new image and runs its smoke tests.
+    flows:
+      - {path: [registry, staging], color: "#1971c2"}
+    badges:
+      - {at: staging, text: tests pass}
+  - zoom: all
+    caption: A person promotes it; production pulls the same image, never a rebuild.
+    flows:
+      - {path: [registry, prod], color: "#e8590c", via: [[670, 230], [400, 230]], label: v42}
+    write:
+      - {at: prod, text: "v42 live", side: bottom, keep: true}
