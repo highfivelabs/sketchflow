@@ -12,5 +12,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      # The L3 checks make MP4, WebM and GIF: ffmpeg and gifski, as users have them.
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: sudo apt-get install -y -q gifski || cargo install --locked gifski
       # ubuntu-latest has Google Chrome installed; the checks use it as users do.
       - run: npm run check
