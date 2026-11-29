@@ -1,0 +1,33 @@
+# sketchflow as a GitHub Action (spec/specs/docs.md R2): render a
+# repository's flows, or check that their SVG and HTML are current.
+#   - uses: highfivelabs/sketchflow@v1
+#     with:
+#       flows: docs        # optional: git pathspecs; default every *.flow.yaml
+#       check: true        # default; false renders and writes the outputs
+name: sketchflow
+description: Render sketchflow flows over Excalidraw diagrams, or check that their SVG and HTML are current
+branding: { icon: play-circle, color: orange }
+inputs:
+  flows:
+    description: Flow files to render or check, as git pathspecs separated by spaces or newlines
+    required: false
+    default: "*.flow.yaml *.flow.yml"
+  check:
+    description: "true: fail when a flow's SVG or HTML is missing or out of date, writing nothing. false: render and write them"
+    required: false
+    default: "true"
+  formats:
+    description: When rendering, the formats to write (comma-separated), in place of each flow's own
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: cd "$GITHUB_ACTION_PATH" && npm ci --omit=dev --no-audit --no-fund --loglevel=error
+    - shell: bash
+      env:
+        SKETCHFLOW_FLOWS: ${{ inputs.flows }}
+        SKETCHFLOW_CHECK: ${{ inputs.check }}
+        SKETCHFLOW_FORMATS: ${{ inputs.formats }}
+      run: node "$GITHUB_ACTION_PATH/bin/action.js"

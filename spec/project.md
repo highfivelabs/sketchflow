@@ -40,9 +40,10 @@ GIF) from that SVG.
 | `specs/scene.md` | Reading the diagram: naming shapes, finding arrows (L1) |
 | `specs/steps.md` | What a step shows: flows, camera, focus, badges, notes, draw-in (L2) |
 | `specs/outputs.md` | The HTML player, MP4, WebM and GIF (L3) |
+| `specs/docs.md` | Using it in docs: install from GitHub, the Action, the examples, the 1.0 promise (L4) |
 
 ## Stability
-- format: settling (v0.x: the flow format may still change before 1.0)
-- cli: settling
-- look: fluid
+- format: stable (1.0: within 1.x a flow file that worked keeps working; new keys are optional; `docs.md` R4)
+- cli: stable (1.0: the options, output and exit codes in `cli.md` stay within 1.x)
+- look: fluid (timings, colours and sizes may change in any release)
 - outputs: settling

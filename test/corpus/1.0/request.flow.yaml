@@ -1,0 +1,28 @@
+# A request from the browser to the database and back: labels, return
+# tokens in another color, a badge, a note and focus.
+scene: request.excalidraw
+formats: [svg, html]
+steps:
+  - zoom: all
+    caption: The browser asks the API for the user's orders.
+    flows:
+      - {path: [browser, api], label: GET /orders}
+  - zoom: [api, auth]
+    caption: The API checks the caller's token with auth first.
+    flows:
+      - {path: [api, auth], label: token}
+      - {path: [auth, api], color: "#2f9e44", label: ok}
+    badges:
+      - {at: auth, text: token valid}
+  - zoom: [api, db]
+    caption: Then it reads the orders from the database.
+    flows:
+      - {path: [api, db], label: SELECT}
+      - {path: [db, api], color: "#2f9e44"}
+    write:
+      - {at: db, text: "12 rows", side: bottom}
+  - zoom: all
+    caption: And answers the browser.
+    focus: [browser, api]
+    flows:
+      - {path: [api, browser], color: "#2f9e44", label: 200 OK}

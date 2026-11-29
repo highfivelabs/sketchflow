@@ -1,0 +1,28 @@
+# Every key of the 1.0 flow format, over the deploy diagram.
+scene: deploy.excalidraw
+title: Every key
+output: every-key
+formats: [svg, html]
+draw: 1
+typing: 0
+writing: 40
+fps: 10
+mp4: {width: 800}
+webm: {width: 800}
+gif: {width: 600, fps: 6}
+steps:
+  - caption: Every step key.
+    seconds: 4
+    zoom: [developer, ci]
+    zoomPad: 30
+    focus: [developer]
+    flows:
+      - {path: [developer, ci], label: push, color: "#2f9e44"}
+      - {path: [ci, deploy agent], via: [[600, 400]]}
+    badges:
+      - {at: ci, text: built, side: right}
+    write:
+      - {at: ci, side: top, text: a note, size: 14, color: "#e8590c", when: start, keep: true}
+      - {at: [100, 400], text: at a point}
+  - caption: Back out.
+    zoom: all
