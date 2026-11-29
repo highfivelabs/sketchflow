@@ -21,6 +21,17 @@
   draw-in ending on a pause.
 - A flow without `title` no longer leaves an empty row at the top of the
   caption bar.
+- MP4, WebM and GIF are exactly their `width`, drawn from the SVG at that
+  size: a diagram narrower than the video is no longer a blown-up picture,
+  and a gifski GIF is no longer left at the diagram's width.
+- A GIF with `gif.fps` above `fps` lasts the loop; with gifski it used to
+  play too fast and end early.
+- A flow asking for mp4 or webm without ffmpeg, or for a GIF with neither
+  gifski nor ffmpeg, fails at once and writes nothing; it used to fail
+  after grabbing every frame. A GIF no longer claims to need ffmpeg when
+  gifski is there.
+- In the HTML player, the arrow keys step even when the scrubber has the
+  focus; they used to nudge it.
 - `from`/`to` in a flow, never documented, is no longer accepted; use
   `path`.
 - `sketchflow --version`.

@@ -32,10 +32,12 @@ npx sketchflow examples/deploy/deploy.flow.yaml --formats svg,html,mp4,webm,gif
 ```
 
 It needs Node 20+, Chrome or Chromium (an installed Google Chrome, or
-`--chrome <path>`, or `SKETCHFLOW_CHROME`), and ffmpeg for `mp4`, `webm`
-and `gif`. [gifski](https://gif.ski) is optional: when it is on the PATH,
-GIFs are encoded with it (better colour across frames); otherwise ffmpeg's
-`palettegen`/`paletteuse`. `--gif-encoder gifski|ffmpeg` picks one.
+`--chrome <path>`, or `SKETCHFLOW_CHROME`), and ffmpeg for `mp4` and
+`webm`. A `gif` needs [gifski](https://gif.ski) or ffmpeg: when gifski is
+on the PATH, GIFs are encoded with it (better colour across frames);
+otherwise with ffmpeg's `palettegen`/`paletteuse`. `--gif-encoder
+gifski|ffmpeg` picks one. A flow asking for a format whose tool is missing
+fails at once, naming the tool, and writes nothing.
 
 ```
 sketchflow <flow.yaml>... [--formats svg,html,mp4,webm,gif] [--out <dir>]
@@ -103,8 +105,8 @@ And for the whole flow:
 | `typing` | Caption characters a second, default 55; 0 shows it at once. |
 | `writing` | Note characters a second, default 28. |
 | `fps` | Frames a second grabbed for mp4, webm and gif, default 12. |
-| `mp4`, `webm` | `{width}`, default 1600. |
-| `gif` | `{width, fps}`, default 1100 and 8. |
+| `mp4`, `webm` | `{width}`, default 1600: the exact width. Frames are drawn from the SVG at that size, so a narrower diagram stays sharp. |
+| `gif` | `{width, fps}`, default 1100 and 8. `fps` may be above the flow's `fps`; the GIF still lasts the loop. |
 
 ## How it works
 
@@ -119,9 +121,10 @@ And for the whole flow:
    SVG has one clock: pausing it and setting its time
    (`pauseAnimations`, `setCurrentTime`) shows exactly that moment.
 4. **Everything else from the SVG.** The HTML player is the SVG with
-   controls on its own clock. MP4, WebM and GIF are frames of the SVG, set to
-   each frame's time in headless Chrome and encoded by ffmpeg (or, for
-   GIF, gifski).
+   controls on its own clock: play and pause (space), the previous and next
+   step (← →), and a scrubber. MP4, WebM and GIF are frames of the SVG, set
+   to each frame's time in headless Chrome, drawn at the widest output's
+   width, and encoded by ffmpeg (or, for GIF, gifski).
 
 The diagram sits in a clipped group rather than a nested `<svg>`, because
 browsers give a nested `<svg>` a clock of its own that the outer one does
@@ -148,8 +151,8 @@ runs the checks and the guards. Start at [`spec/README.md`](spec/README.md).
 - `draw` draws Excalidraw's exported strokes in z-order; it does not
   reproduce the hand's stroke order, and dashed strokes fade in rather than
   draw.
-- Rendering needs Chrome; the video formats need ffmpeg, which is not
-  bundled.
+- Rendering needs Chrome; MP4 and WebM need ffmpeg, and GIF gifski or
+  ffmpeg, which are not bundled.
 - SMIL plays in every current browser and in GitHub's markdown. Some chat
   apps do not show SVG images; use the MP4, WebM or GIF there.
 

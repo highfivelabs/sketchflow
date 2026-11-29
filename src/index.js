@@ -32,8 +32,14 @@ export async function render(flowPath, opts = {}) {
   getScene();
   const formats = opts.formats ?? flow.formats ?? ["svg", "html"];
   for (const f of formats) if (!FORMATS.includes(f)) throw new Error(`unknown format "${f}": ${FORMATS.join(", ")}`);
+  if (opts.gifEncoder && !GIF_ENCODERS.includes(opts.gifEncoder)) throw new Error(`unknown gif encoder "${opts.gifEncoder}": ${GIF_ENCODERS.join(", ")}`);
+  // The tools the formats need are checked before Chrome opens, so a
+  // missing one fails at once and writes nothing (outputs.md R3, R4).
   const gifEncoder = opts.gifEncoder ?? (onPath("gifski") ? "gifski" : "ffmpeg");
-  if (!GIF_ENCODERS.includes(gifEncoder)) throw new Error(`unknown gif encoder "${gifEncoder}": ${GIF_ENCODERS.join(", ")}`);
+  if ((formats.includes("mp4") || formats.includes("webm")) && !onPath("ffmpeg")) throw new Error("mp4 and webm need ffmpeg on the PATH");
+  if (formats.includes("gif") && !onPath(gifEncoder)) {
+    throw new Error(opts.gifEncoder ? `--gif-encoder ${gifEncoder} needs ${gifEncoder} on the PATH` : "gif needs gifski or ffmpeg on the PATH");
+  }
   const outDir = path.resolve(opts.outDir ?? dir);
   const name = flow.output ?? path.basename(flowPath).replace(/(\.flow)?\.ya?ml$/, "");
   const outBase = path.join(outDir, name);
@@ -51,24 +57,31 @@ export async function render(flowPath, opts = {}) {
     if (formats.includes("html")) write("html", player(svg, flow.title));
     if (["mp4", "webm", "gif"].some((f) => formats.includes(f))) {
       const fps = flow.fps ?? 12;
-      const frames = await grab(b.page, svg, tl.total, fps);
+      // Each output is exactly its width, drawn at it: the frames are taken
+      // from the vector SVG at the widest one asked for, and only ever
+      // scaled down (outputs.md R5).
+      const widths = { mp4: flow.mp4?.width ?? 1600, webm: flow.webm?.width ?? 1600, gif: flow.gif?.width ?? 1100 };
+      const widest = Math.max(...["mp4", "webm", "gif"].filter((f) => formats.includes(f)).map((f) => widths[f]));
+      const frames = await grab(b.browser, svg, tl.total, fps, widest / ex.W);
       try {
         const input = ["-v", "error", "-y", "-framerate", String(fps), "-i", path.join(frames, "f%05d.png")];
         const video = (ext, codec) => {
-          ffmpeg([...input, "-vf", `scale=${flow[ext]?.width ?? 1600}:-2:flags=lanczos`, ...codec, "-pix_fmt", "yuv420p", `${outBase}.${ext}`]);
+          ffmpeg([...input, "-vf", `scale=${widths[ext]}:-2:flags=lanczos`, ...codec, "-pix_fmt", "yuv420p", `${outBase}.${ext}`]);
           written.push(`${outBase}.${ext}`);
         };
         if (formats.includes("mp4")) video("mp4", ["-c:v", "libx264", "-crf", "24", "-preset", "slow", "-tune", "animation", "-movflags", "+faststart"]);
         if (formats.includes("webm")) video("webm", ["-c:v", "libvpx-vp9", "-crf", "34", "-b:v", "0", "-row-mt", "1"]);
         if (formats.includes("gif")) {
-          const gfps = flow.gif?.fps ?? 8, gw = flow.gif?.width ?? 1100;
+          const gfps = flow.gif?.fps ?? 8, gw = widths.gif;
           if (gifEncoder === "gifski") {
             // gifski plays the frames it is given at --fps, so take every
             // (fps / gif fps)th frame. --quality 100: below it, gifski's
             // lossy inter-frame compression leaves faint ghosts of text that
             // has faded out (seen on the deploy example's draw-in).
             const all = fs.readdirSync(frames).filter((f) => f.endsWith(".png")).sort();
-            const pick = [...new Set(Array.from({ length: Math.ceil((all.length * gfps) / fps) }, (_, i) => all[Math.min(all.length - 1, Math.round((i * fps) / gfps))]))];
+            // A GIF faster than the frames repeats some of them, so it
+            // still lasts the loop.
+            const pick = Array.from({ length: Math.ceil((all.length * gfps) / fps) }, (_, i) => all[Math.min(all.length - 1, Math.floor((i * fps) / gfps))]);
             run("gifski", ["--quiet", "--quality", "100", "--fps", String(gfps), "--width", String(gw), "-o", `${outBase}.gif`, ...pick.map((f) => path.join(frames, f))]);
           } else {
             ffmpeg([...input, "-vf", `fps=${gfps},scale=${gw}:-1:flags=lanczos,split[a][b];` +
@@ -100,9 +113,11 @@ function readText(p, missing) {
 }
 
 // Frames of the animated SVG itself: paused, set to each frame's time by its
-// own SMIL clock, and screenshotted.
-async function grab(page, svg, total, fps) {
+// own SMIL clock, and screenshotted, drawn `scale` times its size.
+async function grab(browser, svg, total, fps, scale) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sketchflow-"));
+  const context = await browser.newContext({ deviceScaleFactor: scale });
+  const page = await context.newPage();
   await page.setContent(`<!doctype html><html><head><style>html,body{margin:0;background:#fff}svg{display:block}</style></head><body>${svg}</body></html>`);
   const [w, h] = await page.evaluate(() => { const s = document.querySelector("svg"); s.pauseAnimations(); return [s.width.baseVal.value, s.height.baseVal.value]; });
   await page.setViewportSize({ width: Math.ceil(w), height: Math.ceil(h) });
@@ -113,6 +128,7 @@ async function grab(page, svg, total, fps) {
     await page.evaluate((t) => new Promise((r) => { document.querySelector("svg").setCurrentTime(t); requestAnimationFrame(r); }), i / fps);
     await el.screenshot({ path: path.join(dir, `f${String(i).padStart(5, "0")}.png`) });
   }
+  await context.close();
   return dir;
 }
 
