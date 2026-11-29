@@ -30,8 +30,11 @@ export async function render(flowPath, opts = {}) {
   };
   validate(flow, getScene);
   getScene();
-  const formats = opts.formats ?? flow.formats ?? ["svg", "html"];
+  let formats = opts.formats ?? flow.formats ?? ["svg", "html"];
   for (const f of formats) if (!FORMATS.includes(f)) throw new Error(`unknown format "${f}": ${FORMATS.join(", ")}`);
+  // --check compares the SVG and HTML, the same bytes every run, with the
+  // files on disk, and writes nothing (cli.md R10). Videos are not checked.
+  if (opts.check) formats = formats.filter((f) => f === "svg" || f === "html");
   if (opts.gifEncoder && !GIF_ENCODERS.includes(opts.gifEncoder)) throw new Error(`unknown gif encoder "${opts.gifEncoder}": ${GIF_ENCODERS.join(", ")}`);
   // The tools the formats need are checked before Chrome opens, so a
   // missing one fails at once and writes nothing (outputs.md R3, R4).
@@ -43,16 +46,21 @@ export async function render(flowPath, opts = {}) {
   const outDir = path.resolve(opts.outDir ?? dir);
   const name = flow.output ?? path.basename(flowPath).replace(/(\.flow)?\.ya?ml$/, "");
   const outBase = path.join(outDir, name);
-  fs.mkdirSync(outDir, { recursive: true });
+  if (!opts.check) fs.mkdirSync(outDir, { recursive: true });
 
   const b = await openBrowser({ chrome: opts.chrome });
-  const written = [];
+  const written = [], stale = [];
   try {
     const ex = await exportScene(b.page, b.base, sceneJson, glyphs(flow), PADDING);
     const shift = [PADDING - ex.minX, PADDING - ex.minY];
     const tl = timeline(flow, scene, shift, [ex.W, ex.H]);
     const svg = await b.page.evaluate(`(${compile.toString()})(${JSON.stringify({ svgText: ex.svg, tl, W: ex.W, H: ex.H })})`);
-    const write = (ext, data) => { fs.writeFileSync(`${outBase}.${ext}`, data); written.push(`${outBase}.${ext}`); };
+    const write = (ext, data) => {
+      const file = `${outBase}.${ext}`;
+      if (!opts.check) { fs.writeFileSync(file, data); written.push(file); return; }
+      if (!fs.existsSync(file)) stale.push({ file, why: "missing" });
+      else if (fs.readFileSync(file, "utf8") !== data) stale.push({ file, why: "out of date" });
+    };
     if (formats.includes("svg")) write("svg", svg + "\n");
     if (formats.includes("html")) write("html", player(svg, flow.title));
     if (["mp4", "webm", "gif"].some((f) => formats.includes(f))) {
@@ -100,7 +108,7 @@ export async function render(flowPath, opts = {}) {
   } finally {
     await b.close();
   }
-  return { files: written };
+  return { files: written, stale };
 }
 
 function readText(p, missing) {
