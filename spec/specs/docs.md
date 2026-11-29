@@ -32,13 +32,13 @@ across 1.x. Behaviors are at L4 (`PROGRESSIVE.md`).
   settling.
 
 ## Behaviors
-- **B1.** (R1, L4) A new npm project installs sketchflow from its git repository; `npx sketchflow --version` prints the repository's version, and it renders a flow
-- **B2.** (R2, L4) `action.yml` declares the inputs `flows`, `check` (default `true`) and `formats`, and runs `bin/action.js` with each of them
-- **B3.** (R2, L4) With `check`, the Action passes on a repository whose flows are current, and after a caption changes it fails with an error annotation naming the flow's SVG and HTML, leaving them as they were
-- **B4.** (R2, L4) With `check: false`, the Action renders every flow its pathspecs match, in nested folders too, in the `formats` given
-- **B5.** (R2, L4) Pathspecs that match no flow file fail, naming the pathspecs
-- **B6.** (R3, L4) Every example in `examples/` has a current SVG and HTML, and `examples/README.md` shows each example's SVG and links its flow
-- **B7.** (R4, L4) Every flow in the 1.0 corpus renders
+- **B1.** (R1, L4, confirmed) A new npm project installs sketchflow from its git repository; `npx sketchflow --version` prints the repository's version, and it renders a flow
+- **B2.** (R2, L4, confirmed) `action.yml` declares the inputs `flows`, `check` (default `true`) and `formats`, and runs `bin/action.js` with each of them
+- **B3.** (R2, L4, confirmed) With `check`, the Action passes on a repository whose flows are current, and after a caption changes it fails with an error annotation naming the flow's SVG and HTML, leaving them as they were
+- **B4.** (R2, L4, confirmed) With `check: false`, the Action renders every flow its pathspecs match, in nested folders too, in the `formats` given
+- **B5.** (R2, L4, confirmed) Pathspecs that match no flow file fail, naming the pathspecs
+- **B6.** (R3, L4, confirmed) Every example in `examples/` has a current SVG and HTML, and `examples/README.md` shows each example's SVG and links its flow
+- **B7.** (R4, L4, confirmed) Every flow in the 1.0 corpus renders
 
 ## Assumptions
 - **A1.** GitHub's runners have Node 20 or later and Google Chrome, so the Action installs neither. A repository that renders MP4, WebM or GIF with `check: false` installs ffmpeg first.

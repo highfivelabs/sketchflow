@@ -10,5 +10,14 @@
   "test/l2_3-badges-notes.test.js": "344853fb5adf2b2e6766d88de8dd6f9681724826150691252c48b04c72e51726",
   "test/l2_4-draw-in.test.js": "343badef84706db2b16a9ddb82652ab9b130fa5b36b86d0c5599e5724d474f90",
   "test/l2_5-captions.test.js": "f756196f613a51e0e93bd44a13d92c92237587459e7f6a9a8c82bce1e6a51128",
-  "test/l3-outputs.test.js": "1c14b29592163d51e5482f6d982238dc936050bb2a81898469a94edb771a19f9"
+  "test/l3-outputs.test.js": "1c14b29592163d51e5482f6d982238dc936050bb2a81898469a94edb771a19f9",
+  "test/l4-docs.test.js": "696734f772b360082fd98e03a52c926e8ef02e4442de31bdd4e2d0be2e52f689",
+  "test/corpus/1.0/deploy.excalidraw": "ba69d096d1621e5cf71bb82603649a51253a8ddd9c81bf0b8dcd87415bc1c608",
+  "test/corpus/1.0/deploy.flow.yaml": "db8351074926f42756a509f67ec9f22ca838c7407feb160f4babb25c12c60ff0",
+  "test/corpus/1.0/every-key.flow.yaml": "18db86ab0165742a24fb3637b10c304546398e9f2d6b7a55619d0276d00549b8",
+  "test/corpus/1.0/pipeline.excalidraw": "9a002a3386e45c4a0402ab100ef3b341be8ef59ad66793e6a79d9a2c2cd20507",
+  "test/corpus/1.0/pipeline.flow.yaml": "dc486098a4a0d61c5691b84afc948ae42a23f57bc228f1f0b6663af744b70afe",
+  "test/corpus/1.0/README.md": "eb8d9ef8e4a7269688b61e94220ba105ae121d34a98c63a0ab997c5fec6842a4",
+  "test/corpus/1.0/request.excalidraw": "8bc35383e9d29f806909b7fbc136241d8e24f986cff9d9ce634114794c81e5a3",
+  "test/corpus/1.0/request.flow.yaml": "c27f6f3f7239f58d23e19b72d13a6bda6bf5a9a8deb4ebbb819baa03d15390ca"
 }
