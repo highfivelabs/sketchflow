@@ -1,6 +1,6 @@
 {
   "name": "sketchflow",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Step-by-step animated flows over Excalidraw diagrams: one animated SVG, and from it an HTML player, MP4, WebM and GIF",
   "license": "Apache-2.0",
   "type": "module",
@@ -12,6 +12,7 @@
   },
   "files": [
     "bin",
+    "action.yml",
     "src",
     "README.md",
     "CHANGELOG.md",

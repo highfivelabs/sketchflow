@@ -13,8 +13,9 @@ across 1.x. Behaviors are at L4 (`PROGRESSIVE.md`).
   `npm i -D github:highfivelabs/sketchflow#v1.0.0`, or run once with
   `npx github:highfivelabs/sketchflow`. That gives a working `sketchflow`
   command. It is not on the npm registry (builder, 2026-11-28; HFL-901).
-- **R2.** The Action (`uses: highfivelabs/sketchflow@v1`) runs in the
-  repository it is used in. `flows` names the flow files as git pathspecs
+- **R2.** The Action (`uses: highfivelabs/sketchflow@v1.0.0`, or a later
+  tag) runs in the repository it is used in. `flows` names the flow files
+  as git pathspecs
   (default: every `*.flow.yaml` and `*.flow.yml` git tracks). With `check`
   (the default), it fails when any flow's SVG or HTML is missing or out
   of date (`cli.md` R10), naming each file as an error annotation, and it

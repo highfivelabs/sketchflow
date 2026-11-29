@@ -1,6 +1,20 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
+
+The flow format and the command line are stable: within 1.x, a flow file
+that works keeps working, and new keys are optional. How it looks
+(timings, colours, sizes) may still change.
+
+- `--check`: fails when a flow's SVG or HTML is missing or out of date,
+  writing nothing.
+- A GitHub Action (`uses: highfivelabs/sketchflow@v1.0.0`) renders a
+  repository's flows, or checks that they are current.
+- An examples gallery (`examples/README.md`), with two new examples:
+  `request` and `pipeline`.
+- Installed from GitHub (`npm i -D github:highfivelabs/sketchflow#v1.0.0`).
+
+Also since 0.1.0, as the specs caught up with the code:
 
 - The flow file is checked whole before Chrome opens: unknown keys, values
   of the wrong kind, a path of one shape, a badge or note with no `at` or

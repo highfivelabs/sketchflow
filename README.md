@@ -1,7 +1,7 @@
 # sketchflow
 
-**Status: v0.1.** Small and young: the flow format may still change before
-1.0. See [CHANGELOG.md](CHANGELOG.md).
+**Status: 1.0.** The flow format and the command line are stable: within
+1.x, a flow file that works keeps working. See [CHANGELOG.md](CHANGELOG.md).
 
 Step-by-step animated flows over the Excalidraw diagrams you already have.
 Write a short YAML file that says what happens, step by step: a caption,
@@ -19,6 +19,8 @@ and makes everything else from that SVG:
 
 ![A developer merges; CI builds and pushes app:3f9a2c1d; the deploy agent finds the tag and rolls the app out by digest](examples/deploy/deploy.svg)
 
+More in the [examples gallery](examples/README.md).
+
 The diagram is never redrawn. sketchflow reads your `.excalidraw` file for
 where every box and arrow is, exports it with Excalidraw's own exporter,
 and lays the animation over it, so a flow follows its diagram when the
@@ -26,10 +28,15 @@ layout changes.
 
 ## Quick start
 
+sketchflow is installed from GitHub, pinned to a release tag:
+
 ```sh
-npm install --save-dev github:highfivelabs/sketchflow
-npx sketchflow examples/deploy/deploy.flow.yaml --formats svg,html,mp4,webm,gif
+npm install --save-dev github:highfivelabs/sketchflow#v1.0.0
+npx sketchflow docs/deploy.flow.yaml --formats svg,html,mp4,webm,gif
 ```
+
+Or run it once without installing:
+`npx github:highfivelabs/sketchflow#v1.0.0 docs/deploy.flow.yaml`.
 
 It needs Node 20+, Chrome or Chromium (an installed Google Chrome, or
 `--chrome <path>`, or `SKETCHFLOW_CHROME`), and ffmpeg for `mp4` and
@@ -41,7 +48,7 @@ fails at once, naming the tool, and writes nothing.
 
 ```
 sketchflow <flow.yaml>... [--formats svg,html,mp4,webm,gif] [--out <dir>]
-           [--chrome <path>] [--gif-encoder gifski|ffmpeg]
+           [--chrome <path>] [--gif-encoder gifski|ffmpeg] [--check]
 sketchflow --version | --help
 ```
 
@@ -50,6 +57,29 @@ as `<flow>: <what went wrong>`, the other flows still render, and the exit
 code is 1 (2 for a usage error). `SKETCHFLOW_DEBUG=1` also shows the
 browser's own messages. The same flow gives the same SVG byte for byte, so
 rebuilding docs in CI changes nothing unless the flow or diagram did.
+
+`--check` writes nothing. It fails (exit 1) when a flow's SVG or HTML is
+missing or no longer matches the flow and diagram, naming each file. Text
+measures a fraction of a pixel differently on macOS and Linux, so it
+allows numbers to differ by up to 1.5 (0.005 under 2). Any word or mark
+that changed, or anything that moved further, counts as out of date.
+
+## In CI
+
+The Action renders a repository's flows, or (by default) checks that
+their SVG and HTML are current, so docs never show an old flow:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: highfivelabs/sketchflow@v1.0.0
+  with:
+    flows: docs          # git pathspecs; default: every *.flow.yaml
+    # check: false       # render and write instead (then commit the outputs)
+```
+
+A stale or missing file fails the job, with an error annotation on the file.
+GitHub's runners have Node and Chrome. Rendering MP4, WebM or GIF with
+`check: false` needs ffmpeg installed first.
 
 ## A flow
 
