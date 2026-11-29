@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Steps hold once their text and animations finish: at least 2.5 seconds,
-  with more time for longer captions and notes.
+- Steps hold once their text and animations finish: at least 2.8 seconds
+  or one second per three words of caption and new notes, whichever is longer.
 
 ## 1.0.0
 

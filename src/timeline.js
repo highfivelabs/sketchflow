@@ -5,7 +5,7 @@
 import { boxOf, center, edge } from "./scene.js";
 
 const SPEED = 520, MIN_HOP = 0.7, GAP = 0.25, LEAD = 0.3;
-const MIN_READ_HOLD = 2.5, WORDS_PER_SECOND = 4;
+const MIN_READ_HOLD = 2.8, WORDS_PER_SECOND = 3;
 const wordCount = (text) => text.match(/\S+/g)?.length ?? 0;
 export const ZOOM = 0.9;
 

@@ -121,7 +121,7 @@ error that says where it is: `step 2, flow 1: no shape "registy"`.
 | `flows` | Tokens, one after another. `path` is two or more shapes; `label` rides with the token; `color` (default red). A hop follows the arrow drawn between its shapes, either way round, or else runs straight. On a path of two shapes, `via: [[x, y], ...]` bends (scene coordinates) route it instead, even where an arrow is drawn. |
 | `badges` | Labels that appear once the flows are done: `at` a shape, `text`, `side` (`bottom`, `top`, `left`, `right`). Badges and notes on the same side of a shape stack outward, in order. |
 | `write` | Text that types itself out in the diagram's font: `at` a shape (with `side`) or `[x, y]` (the note's top-left corner, scene coordinates), `text` (a newline starts a line), `size` (18), `color` (#1971c2), `when: start` (default after the flows), `keep: true` to stay to the end of the loop. |
-| `seconds` | Minimum step length (default 3). Once the camera, flows and text finish, the step holds for at least 2.5 s or one second per four words of caption and new notes, whichever is longer. |
+| `seconds` | Minimum step length (default 3). Once the camera, flows and text finish, the step holds for at least 2.8 s or one second per three words of caption and new notes, whichever is longer. |
 
 And for the whole flow:
 
