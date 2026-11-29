@@ -38,8 +38,10 @@ holds what they look like (`PROGRESSIVE.md`).
   `when: start`. `size` (default 18) and `color` (default #1971c2) set the
   text; it breaks into lines only where the text has a newline.
   `keep: true` keeps a note to the end of the loop.
-- **R7.** A step lasts at least `seconds` (default 3), and always long
-  enough for its camera, flows, notes and caption, plus a pause.
+- **R7.** A step lasts at least `seconds` (default 3). After its camera,
+  flows, badges, notes and caption finish, it holds the finished step for
+  at least 2.5 s, or one second per four words of caption and new notes,
+  whichever is longer. The final step gets the same hold before the loop.
 - **R8.** `draw` draws the diagram in, element by element, before the
   first step, and again at the start of every loop. The elements take
   their turns in the scene's order, the first at once, and the last is
@@ -112,6 +114,8 @@ holds what they look like (`PROGRESSIVE.md`).
 - **B49.** (R11, L2.5, confirmed) `title` shows in the bar above the captions, smaller than them, all through the loop, the draw-in included
 - **B50.** (R11, L2.5, confirmed) Without `title` the bar has no title row: the caption sits at the bar's top
 - **B51.** (R1, L2.5, confirmed) A caption and its count show only during their step; during the draw-in, none does
+- **B52.** (R7, confirmed) A short step holds for at least 2.5 s after its last animation, including a `when: start` note that finishes after the flows
+- **B53.** (R7, confirmed) The final step holds for at least one second per four words across its caption and new notes, after both are fully visible; `seconds` cannot shorten that hold
 
 ## Assumptions
 - **A1.** (confirmed 2026-11-27) What v0.1's README and code do is what the builder wants, except where an ask says otherwise (`asks/L1.5.md`).

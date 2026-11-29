@@ -19,5 +19,6 @@
   "test/corpus/1.0/pipeline.flow.yaml": "dc486098a4a0d61c5691b84afc948ae42a23f57bc228f1f0b6663af744b70afe",
   "test/corpus/1.0/README.md": "eb8d9ef8e4a7269688b61e94220ba105ae121d34a98c63a0ab997c5fec6842a4",
   "test/corpus/1.0/request.excalidraw": "8bc35383e9d29f806909b7fbc136241d8e24f986cff9d9ce634114794c81e5a3",
-  "test/corpus/1.0/request.flow.yaml": "c27f6f3f7239f58d23e19b72d13a6bda6bf5a9a8deb4ebbb819baa03d15390ca"
+  "test/corpus/1.0/request.flow.yaml": "c27f6f3f7239f58d23e19b72d13a6bda6bf5a9a8deb4ebbb819baa03d15390ca",
+  "test/reading-hold.test.js": "094a45e4c65db7318cc10b2f1b36dbd9a0fc160b66c24b97d8a563385ca3e06f"
 }
