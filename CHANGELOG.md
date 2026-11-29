@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Steps hold once their text and animations finish: at least 2.5 seconds,
+  with more time for longer captions and notes.
+
 ## 1.0.0
 
 The flow format and the command line are stable: within 1.x, a flow file
