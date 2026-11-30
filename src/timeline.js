@@ -4,7 +4,9 @@
 // SVG's (the scene's, shifted by `shift`).
 import { boxOf, center, edge } from "./scene.js";
 
-const SPEED = 520, MIN_HOP = 0.7, GAP = 0.25, HOLD = 2.2, LEAD = 0.3;
+const SPEED = 520, MIN_HOP = 0.7, GAP = 0.25, LEAD = 0.3;
+const MIN_READ_HOLD = 2.8, WORDS_PER_SECOND = 3;
+const wordCount = (text) => text.match(/\S+/g)?.length ?? 0;
 export const ZOOM = 0.9;
 
 export function timeline(flow, scene, shift, size) {
@@ -75,7 +77,12 @@ export function timeline(flow, scene, shift, size) {
     const named = [...(st.flows ?? []).flatMap((f) => f.path), ...(st.badges ?? []).map((b) => b.at),
       ...(st.write ?? []).filter((n) => typeof n.at === "string").map((n) => n.at)];
     const focus = [...new Set(st.focus ?? named)].map(box);
-    const end = Math.max(start + (st.seconds ?? 3), ft + HOLD, wt + HOLD, start + (typing ? st.caption.length / typing : 0) + 1.6);
+    const captionDone = start + (typing ? st.caption.length / typing : 0);
+    const finished = Math.max(captionDone, start + (moved ? ZOOM : 0),
+      flows.at(-1)?.t1 ?? start, badges.at(-1)?.t0 ?? start, ...notes.map((n) => n.t1));
+    const words = notes.reduce((count, n) => count + wordCount(n.text), wordCount(st.caption));
+    const hold = Math.max(MIN_READ_HOLD, words / WORDS_PER_SECOND);
+    const end = Math.max(start + (st.seconds ?? 3), finished + hold);
     t = end;
     return { start, end, caption: st.caption, focus, flows, badges, notes, from, view: cam };
   });
