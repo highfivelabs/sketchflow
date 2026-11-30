@@ -238,7 +238,9 @@ const frameOf = (file, t, fps) => {
 test("outputs.md#B9 a frame of the mp4, the webm and the GIF at a moment matches the SVG at that moment", async () => {
   // The camera easing back to the first step, and the second step's token
   // moving: moments a frame starts at, at 12 and at 8 a second.
-  const moments = [0.5, 4.75];
+  // Sample relative to the second step, not the preceding reading hold.
+  // Quarter-second boundaries are shared by both 12 and 8 fps.
+  const moments = [0.5, Math.ceil((starts()[1] + 1.3) * 4) / 4];
   for (const [file, fps, tol] of [[out.file("mp4"), 12, 4], [out.file("webm"), 12, 4], [out.file("gif"), 8, 6]]) {
     for (const t of moments) {
       const d = await apart(out.file("svg"), t, frameOf(file, t, fps)), at = `${path.extname(file)} at ${t}`;
