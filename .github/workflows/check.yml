@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
+        with: { node-version: 26, cache: npm }
       - run: npm ci
       # The L3 checks make MP4, WebM and GIF: ffmpeg and gifski, as users have them.
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
