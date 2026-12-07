@@ -1,0 +1,3 @@
+# Append-only logs: a git merge keeps both sides' lines (highfivelabs/workspace rule, HFL-1069).
+CHANGELOG.md merge=union
+**/results/*.jsonl merge=union
