@@ -26,10 +26,22 @@ The essentials, in case you can't read it:
 - Open pull requests as drafts. Mark one ready only when it's finished and
   green, and put it back in draft before pushing to it again. Ready is how
   you ask a person to look; never leave a PR in draft for someone's review.
+- A tab closes when its session has nothing to do. Finished: `coord
+  release -complete`. Waiting only on Brandon: put the question on the
+  Linear issue, then `coord handoff -reason blocked_on_human`. Either way,
+  end the final message with `READY-TO-CLOSE` on its own line, and the
+  orchestrator closes the tab and resumes the work later. Waiting on CI
+  doesn't count: see the checks through.
 - Get a draft to ready within about 3 hours, and don't abandon it. If it has
   to stay in draft longer, post a PR comment saying what it waits on and
   when it should be ready.
 - Substantial work (a new app, service, CLI or public API, new behavior a
   user can see, or more than about a day of work) uses the Spectacle method:
   workspace `docs/spectacle.md`.
+- In Spectacle work, an accepted answer lands with its affected specs and
+  behaviors in the same PR; frozen behaviors use retirement. Decision
+  entries link the sections they changed, or say `No spec change:` and why.
+  Each fact has one spec home; link to it elsewhere. Check overlapping PRs
+  before editing a section. Only high-cost contradictions block the gate;
+  consolidation and lower-cost findings are comments (`docs/spectacle.md`).
 <!-- HFL-WORKSPACE: END -->
