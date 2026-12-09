@@ -35,6 +35,10 @@ The essentials, in case you can't read it:
 - Get a draft to ready within about 3 hours, and don't abandon it. If it has
   to stay in draft longer, post a PR comment saying what it waits on and
   when it should be ready.
+- Shared logs are one file per entry once a repository splits them
+  (HFL-1111): decisions in `decisions/`, changelog entries in
+  `changelog.d/`, results in `results/<app>/`, made with `spectl entries`.
+  Never append to a log the repository has split.
 - Substantial work (a new app, service, CLI or public API, new behavior a
   user can see, or more than about a day of work) uses the Spectacle method:
   workspace `docs/spectacle.md`.
