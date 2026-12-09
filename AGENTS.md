@@ -48,4 +48,10 @@ The essentials, in case you can't read it:
   Each fact has one spec home; link to it elsewhere. Check overlapping PRs
   before editing a section. Only high-cost contradictions block the gate;
   consolidation and lower-cost findings are comments (`docs/spectacle.md`).
+- Repos record decisions, never quotes (HFL-1137). In specs, asks files,
+  decision and changelog entries, sprint notes, docs, commit messages and
+  pull request bodies, state what was decided as a plain, assertive
+  sentence; "decided by Brandon, 2026-12-09" is fine, a person's own words
+  are not. State the settled meaning and lose no information. Linear and
+  Notion meeting notes are exempt; a test persona in a `.feature` is fine.
 <!-- HFL-WORKSPACE: END -->
