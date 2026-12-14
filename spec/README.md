@@ -11,7 +11,7 @@ confirmed them. `../UPSTREAM.md` names the method's source;
 1. `project.md`: what sketchflow is, who it is for, how settled each part is.
 2. `../PROGRESSIVE.md`: the levels (L0 to L4) and where the build is.
 3. `specs/`: one file per part of the tool.
-4. `../asks/`: questions only the builder can settle.
+4. `../questions/`: questions only the builder can settle.
 
 ## File structure
 
@@ -69,7 +69,7 @@ Checks use no mocks: they run the real CLI, real Chrome and real ffmpeg.
 
 ## Freezing
 
-When the builder has confirmed a level's behaviors (`asks/`), its check
+When the builder has confirmed a level's behaviors (`questions/`), its check
 files are frozen: `node harness/guard.js --freeze <file>...` records their
 hashes. After the freeze nobody edits, skips or weakens a frozen check to
 make a build pass. A check that turns out wrong becomes an ask, and only

@@ -29,9 +29,9 @@ reported plainly, in the file's own terms.
   key, and the step by its number counting from 1.
 - **R9.** A key sketchflow does not know, at the top level or in a step,
   is an error naming the key and, in a step, the step: "step 3: unknown
-  key focuss". Behaviors at L1 (builder, 2026-11-27, `asks/L0.md` 2).
+  key focuss". Behaviors at L1 (builder, 2026-11-27, `questions/L0.md` 2).
 - **R10.** `title` is optional. A flow whose diagram already has its title
-  drawn in leaves it out (builder, 2026-11-27, `asks/L0.md` 3).
+  drawn in leaves it out (builder, 2026-11-27, `questions/L0.md` 3).
 - **R11.** Inside a step, an error names the entry by its list and its
   number counting from 1: `step 2, flow 1` (in `flows`), `step 2, badge 1`
   (in `badges`), `step 2, note 1` (in `write`).
@@ -72,7 +72,7 @@ reported plainly, in the file's own terms.
 - **B18.** (R15, L2.1, confirmed) `via` on a path of three shapes fails: "step 1, flow 1: via needs a path of two shapes"
 
 ## Assumptions
-- **A1.** (confirmed 2026-11-27) What v0.1's README and code do is what the builder wants, except where an ask says otherwise (`asks/L1.md`).
+- **A1.** (confirmed 2026-11-27) What v0.1's README and code do is what the builder wants, except where an ask says otherwise (`questions/L1.md`).
 
 ## Open questions
 - None.

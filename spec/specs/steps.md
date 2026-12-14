@@ -119,10 +119,10 @@ holds what they look like (`PROGRESSIVE.md`).
 - **B54.** (R7, confirmed) After typing, a one-word caption holds at least 2.8 s and an 18-word caption holds at least 6 s
 
 ## Assumptions
-- **A1.** (confirmed 2026-11-27) What v0.1's README and code do is what the builder wants, except where an ask says otherwise (`asks/L1.5.md`).
-- **A2.** (confirmed 2026-11-27, `asks/L1.5.md` 3) The pauses (how long a step holds after its flows or caption, how soon flows start) are look, not contract: the behaviors hold them to "at least", not to exact numbers (`project.md`, Stability: look is fluid).
+- **A1.** (confirmed 2026-11-27) What v0.1's README and code do is what the builder wants, except where an ask says otherwise (`questions/L1.5.md`).
+- **A2.** (confirmed 2026-11-27, `questions/L1.5.md` 3) The pauses (how long a step holds after its flows or caption, how soon flows start) are look, not contract: the behaviors hold them to "at least", not to exact numbers (`project.md`, Stability: look is fluid).
 
-- **A3.** (confirmed 2026-11-27, `asks/L2.1.md` 1) A token follows an arrow's points with straight segments, also for an arrow Excalidraw draws curved. Every curved arrow in the diagrams we have runs between two points only, so it is straight anyway; arrows with bends are drawn sharp.
+- **A3.** (confirmed 2026-11-27, `questions/L2.1.md` 1) A token follows an arrow's points with straight segments, also for an arrow Excalidraw draws curved. Every curved arrow in the diagrams we have runs between two points only, so it is straight anyway; arrows with bends are drawn sharp.
 
 ## Open questions
 - None.
