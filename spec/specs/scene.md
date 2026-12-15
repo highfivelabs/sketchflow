@@ -37,8 +37,8 @@ and the arrows between them in the `.excalidraw` file.
 - **B9.** (R5, L1, confirmed) A hop between two shapes joined by an arrow follows the arrow's points; the hop the other way follows them in reverse
 
 ## Assumptions
-- **A1.** (confirmed 2026-11-27) What v0.1's README and code do is what the builder wants, except where an ask says otherwise (`asks/L1.md`).
+- **A1.** (confirmed 2026-11-27) What v0.1's README and code do is what the builder wants, except where an ask says otherwise (`questions/L1.md`).
 
 ## Open questions
 - Should arrows drawn curved be followed along their curve? Moved to
-  `steps.md` A3 (`asks/L2.1.md` 1).
+  `steps.md` A3 (`questions/L2.1.md` 1).

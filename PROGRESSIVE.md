@@ -24,10 +24,10 @@ does, finds where it falls short, and fixes the code to match.
 
 1. Read `spec/README.md`, then the level's specs.
 2. Write the level's rules and behaviors. A question only the builder can
-   settle goes into `asks/<level>.md`; don't decide it silently.
+   settle goes into `questions/<level>.md`; don't decide it silently.
 3. Write the checks, each named for its behaviors (`cli.md#B3 ...`).
    Run them and see the new ones fail.
-4. Ask the builder to confirm the behaviors (`asks/<level>.md`), then
+4. Ask the builder to confirm the behaviors (`questions/<level>.md`), then
    freeze the level's check files (`node harness/guard.js --freeze ...`).
 5. Change the code until `task check` is green.
 6. Append the level's line to `results/sketchflow.jsonl`.
