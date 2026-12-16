@@ -54,7 +54,7 @@ The essentials, in case you can't read it:
   before editing a section. Only high-cost contradictions block the gate;
   consolidation and lower-cost findings are comments (`docs/spectacle.md`).
 - Design-heavy work keeps an intent review page (intent, decisions so far,
-  open questions) from the start. Every non-trivial PR (about 50+
+  open questions) from the start, opening with a primer (the question, one or two named use cases, what is decided for each, which rows hold its open questions). Every non-trivial PR (about 50+
   hand-written lines, or specs, behaviors, protos, decisions, questions,
   IAM, secrets, auth, CI, migrations) carries a walkthrough record,
   `walkthroughs/<ISSUE>-<slug>.json`, committed by its author before the PR
