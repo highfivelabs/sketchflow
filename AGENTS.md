@@ -6,8 +6,8 @@ This repository has no rules of its own yet. Add them above the generated sectio
 ## High Five Labs team rules
 
 The team rules apply to every session here, as well as this file:
-coord, Linear, draft pull requests, Notion, diagrams, and the Spectacle
-method for substantial work. They live in `highfivelabs/workspace`. Read its
+coord, Linear, draft pull requests, Notion, diagrams, walkthroughs, and the
+Spectacle method for substantial work. They live in `highfivelabs/workspace`. Read its
 `AGENTS.md` before you start, unless it is already in your context: it is
 `../AGENTS.md` in a local checkout under the `highfivelabs/` folder, and
 otherwise
@@ -51,6 +51,17 @@ The essentials, in case you can't read it:
   Each fact has one spec home; link to it elsewhere. Check overlapping PRs
   before editing a section. Only high-cost contradictions block the gate;
   consolidation and lower-cost findings are comments (`docs/spectacle.md`).
+- Design-heavy work keeps an intent review page (intent, decisions so far,
+  open questions) from the start. Every non-trivial PR (about 50+
+  hand-written lines, or specs, behaviors, protos, decisions, questions,
+  IAM, secrets, auth, CI, migrations) gets a walkthrough page when it is
+  marked ready: the PR link first, what it does, pictures, decisions each
+  with a concrete example, what to check, risks (always secrets and
+  permissions), open questions with recommendations, checks. A PR that
+  contradicts a recorded decision is a blocking finding and goes back to
+  draft. Findings become Linear items the same day. The link goes at the end
+  of the PR description. A design PR with open questions stays draft until
+  they are answered. Details: workspace `docs/walkthroughs.md`.
 - Push back with evidence; don't defer (HFL-1172). Agreement comes from
   evidence, never from who said it. When a person disagrees, check again
   before you reply: if the evidence still supports you, say so and show it.
