@@ -57,15 +57,15 @@ The essentials, in case you can't read it:
   before editing a section. Only high-cost contradictions block the gate;
   consolidation and lower-cost findings are comments (`docs/spectacle.md`).
 - Design-heavy work keeps an intent review page (intent, decisions so far,
-  open questions) from the start, opening with a primer (the question, one or two named use cases, what is decided for each, which rows hold its open questions). Every non-trivial PR (about 50+
-  hand-written lines, or specs, behaviors, protos, decisions, questions,
+  open questions) from the start, opening with a primer (the question, one or two named use cases, what is decided for each, which rows hold its open questions). Every non-trivial PR (more than 200 changed
+  lines, added plus removed, or specs, behaviors, protos, decisions, questions,
   IAM, secrets, auth, CI, migrations) carries a walkthrough record,
   `walkthroughs/<ISSUE>-<slug>.json`, committed by its author before the PR
   is marked ready. CI runs no model: it only renders the record into the page
   (HFL-1239), and a ready PR without a valid record gets a failing
   `walkthrough` status. The record holds what it does, pictures, decisions
   each with a concrete example, risks (always secrets and permissions), and
-  open questions as lettered options with a recommendation, an `eli5` on every decision and question, and a YAML artifact or diagram when the choice changes a document's shape or a flow (options carry `detail`, `pros`, `cons`). Answers come back
+  open questions as lettered options with a recommendation, an `eli5` on every decision and question, and a YAML artifact or diagram when the choice changes a document's shape or a flow (options carry `detail`, `pros`, `cons`). The record's diagram is an Excalidraw drawing rendered to SVG from a `.diagram.json` spec with factory `hack/walkthrough/diagram.mjs`, never nodes and edges or hand-written SVG (HFL-1375). Answers come back
   through the page's Submit as decision entries, never copied by hand. A PR
   that contradicts a recorded decision is a blocking finding and goes back to
   draft. Findings become Linear items the same day. The link goes at the end
