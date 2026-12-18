@@ -57,11 +57,16 @@ The essentials, in case you can't read it:
   before editing a section. Only high-cost contradictions block the gate;
   consolidation and lower-cost findings are comments (`docs/spectacle.md`).
 - Design-heavy work keeps an intent review page (intent, decisions so far,
-  open questions) from the start, opening with a primer (the question, one or two named use cases, what is decided for each, which rows hold its open questions). Every non-trivial PR (more than 200 changed
-  lines, added plus removed, or specs, behaviors, protos, decisions, questions,
-  IAM, secrets, auth, CI, migrations) carries a walkthrough record,
+  open questions) from the start, opening with a primer (the question, one or two named use cases, what is decided for each, which rows hold its open questions). A PR carries a walkthrough record,
   `walkthroughs/<ISSUE>-<slug>.json`, committed by its author before the PR
-  is marked ready. CI runs no model: it only renders the record into the page
+  is marked ready, when it (1) has an open question for a person (its record has questions, the `preview` label, or a
+  `questions/` file), (2) changes product behavior in `bundt`, `spectacle`, `website` or
+  `bundt-mobile` (anything but tests, docs, CI and generated files; specs, behaviors, protos,
+  decisions and migrations always), or (3) changes security in any repo (IAM, secrets, auth,
+  a deploy or apply path, or a workflow that gains secrets, a write permission, an environment
+  or a deploy step). Other changes to tooling need none, whatever their size (decided by
+  Brandon, 2026-12-18, HFL-1404). A `Walkthrough: not needed: <reason>` line in the PR body
+  excuses only (2). CI runs no model: it only renders the record into the page
   (HFL-1239), and a ready PR without a valid record gets a failing
   `walkthrough` status. The record holds what it does, pictures, decisions
   each with a concrete example, risks (always secrets and permissions), and
