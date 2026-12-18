@@ -65,7 +65,7 @@ The essentials, in case you can't read it:
   (HFL-1239), and a ready PR without a valid record gets a failing
   `walkthrough` status. The record holds what it does, pictures, decisions
   each with a concrete example, risks (always secrets and permissions), and
-  open questions as lettered options with a recommendation, an `eli5` on every decision and question, and a YAML artifact or diagram when the choice changes a document's shape or a flow (options carry `detail`, `pros`, `cons`). The record's diagram is an Excalidraw drawing rendered to SVG from a `.diagram.json` spec with factory `hack/walkthrough/diagram.mjs`, never nodes and edges or hand-written SVG (HFL-1375). Answers come back
+  open questions as lettered options with a recommendation, an `eli5` on every decision and question, and a YAML artifact or diagram when the choice changes a document's shape or a flow (options carry `detail`, `pros`, `cons`). The record's diagram is an Excalidraw drawing rendered to SVG from a `.diagram.json` spec with factory `hack/walkthrough/diagram.mjs`, never nodes and edges or hand-written SVG (HFL-1375). A PR that changes a UI carries `screens` in its record: before and after screenshots, and a short recording of any interaction, taken with factory `hack/walkthrough/screens.mjs`; without them the `walkthrough` status fails, unless the PR body says `Walkthrough-screens: not needed: <reason>` (decided by Brandon, 2026-12-17, HFL-1401). Answers come back
   through the page's Submit as decision entries, never copied by hand. A PR
   that contradicts a recorded decision is a blocking finding and goes back to
   draft. Findings become Linear items the same day. The link goes at the end
