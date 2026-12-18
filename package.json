@@ -41,6 +41,6 @@
   "dependencies": {
     "@excalidraw/utils": "0.1.8",
     "playwright-core": "1.56.1",
-    "yaml": "2.6.1"
+    "yaml": "2.8.3"
   }
 }
