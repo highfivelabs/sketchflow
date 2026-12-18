@@ -65,7 +65,10 @@ The essentials, in case you can't read it:
   decisions and migrations always), or (3) changes security in any repo (IAM, secrets, auth,
   a deploy or apply path, or a workflow that gains secrets, a write permission, an environment
   or a deploy step). Other changes to tooling need none, whatever their size (decided by
-  Brandon, 2026-12-18, HFL-1404). A `Walkthrough: not needed: <reason>` line in the PR body
+  Brandon, 2026-12-18, HFL-1404).
+  Routine dependency and toolchain version bumps (manifests,
+  lock files, a base-image or tool pin) need none, in product repos too (decided by
+  Brandon, 2026-12-18, HFL-1414). A `Walkthrough: not needed: <reason>` line in the PR body
   excuses only (2). CI runs no model: it only renders the record into the page
   (HFL-1239), and a ready PR without a valid record gets a failing
   `walkthrough` status. The record holds what it does, pictures, decisions
