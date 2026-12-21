@@ -108,6 +108,15 @@ The essentials, in case you can't read it:
 - Act on a request. When a person asks for a fix or an investigation, start
   it and report; don't ask permission. Leave to a person only credentials,
   money, legal, unsettled product or design choices, and merges.
+- Work handed to a person is ready to use (HFL-1501). Do what a command line
+  or browser session can do yourself. What is left says what to do, where,
+  why a person and what happens next; a command to copy sits alone in a code
+  block; an approval is one script the person runs. Never read a secret from
+  the clipboard or print it. Never hide AI use in an upstream project, and
+  follow its contribution policy.
+- A development or test GKE cluster is attached to your claim
+  (`coord vm-attach`), torn down when you stop iterating on it, and gone by
+  1 AM US Central (HFL-1102). Expect to find it deleted.
 - Words: never call people "resources"; "ask" is only a verb, so write
   "request" or "question".
 - Repos record decisions, never quotes (HFL-1137). In specs, question files,
