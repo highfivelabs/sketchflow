@@ -60,28 +60,38 @@ The essentials, in case you can't read it:
   before editing a section. Only high-cost contradictions block the gate;
   consolidation and lower-cost findings are comments (`docs/spectacle.md`).
 - Design-heavy work keeps an intent review page (intent, decisions so far,
-  open questions) from the start, opening with a primer (the question, one or two named use cases, what is decided for each, which rows hold its open questions). A PR carries a walkthrough record,
+  open questions) from the start, opening with a primer (the question, one or
+  two named use cases, what is decided for each, which rows hold its open
+  questions). A PR carries a walkthrough record,
   `walkthroughs/<ISSUE>-<slug>.json`, committed by its author before the PR
-  is marked ready, when it (1) has an open question for a person (its record has questions, the `preview` label, or a
-  `questions/` file), (2) changes product behavior in `bundt`, `spectacle`, `website` or
-  `bundt-mobile` (anything but tests, docs, CI and generated files; specs, behaviors, protos,
-  decisions and migrations always), or (3) changes security in any repo (IAM, secrets, auth,
-  a deploy or apply path, or a workflow that gains secrets, a write permission, an environment
-  or a deploy step). Other changes to tooling need none, whatever their size (decided by
-  Brandon, 2026-12-18, HFL-1404).
-  Routine dependency and toolchain version bumps (manifests,
-  lock files, a base-image or tool pin) need none, in product repos too (decided by
-  Brandon, 2026-12-18, HFL-1414). A `Walkthrough: not needed: <reason>` line in the PR body
-  excuses only (2). CI runs no model: it only renders the record into the page
-  (HFL-1239), and a ready PR without a valid record gets a failing
-  `walkthrough` status. The record holds what it does, pictures, decisions
-  each with a concrete example, risks (always secrets and permissions), and
-  open questions as lettered options with a recommendation, an `eli5` on every decision and question, and a YAML artifact or diagram when the choice changes a document's shape or a flow (options carry `detail`, `pros`, `cons`). The record's diagram is an Excalidraw drawing rendered to SVG from a `.diagram.json` spec with factory `hack/walkthrough/diagram.mjs`, never nodes and edges or hand-written SVG (HFL-1375). A PR that changes a UI carries `screens` in its record: before and after screenshots, and a short recording of any interaction, taken with factory `hack/walkthrough/screens.mjs`; without them the `walkthrough` status fails, unless the PR body says `Walkthrough-screens: not needed: <reason>` (decided by Brandon, 2026-12-17, HFL-1401). Answers come back
-  through the page's Submit as decision entries, never copied by hand. A PR
-  that contradicts a recorded decision is a blocking finding and goes back to
-  draft. Findings become Linear items the same day. The link goes at the end
-  of the PR description. A design PR with open questions stays draft until
-  they are answered. Details: workspace `docs/walkthroughs.md`.
+  is marked ready, only when it has an open decision for a person: questions
+  with options in the record, a `questions/` or `asks/` file in the diff, or
+  the `preview` label (decided by Brandon, 2026-12-22, HFL-1630; supersedes
+  HFL-1404's product-behavior and security triggers as reasons on their own).
+  A PR with no open decision needs no record and gets no walkthrough page:
+  the `walkthrough` status passes with `not needed: no open decision`, and
+  the PR lists its choices in a short **Decisions made** section in its
+  description instead. CI runs no model: it only renders the record into the
+  page (HFL-1239), and a ready PR with an open decision and no valid record
+  gets a failing `walkthrough` status. The record holds what it does,
+  pictures, decisions each with a concrete example, risks (always secrets and
+  permissions), and open questions as lettered options with a recommendation,
+  an `eli5` on every decision and question, and a YAML artifact or diagram
+  when the choice changes a document's shape or a flow (options carry
+  `detail`, `pros`, `cons`). The record's diagram is an Excalidraw drawing
+  rendered to SVG from a `.diagram.json` spec with factory
+  `hack/walkthrough/diagram.mjs`, never nodes and edges or hand-written SVG
+  (HFL-1375). When a PR that gets a record changes a UI, its record carries
+  `screens`: before and after screenshots, and a short recording of any
+  interaction, taken with factory `hack/walkthrough/screens.mjs`; without
+  them the `walkthrough` status fails, unless the PR body says
+  `Walkthrough-screens: not needed: <reason>` (decided by Brandon,
+  2026-12-17, HFL-1401). Answers come back through the page's Submit as
+  decision entries, never copied by hand. A PR that contradicts a recorded
+  decision is a blocking finding and goes back to draft. Findings become
+  Linear items the same day. The link goes at the end of the PR description.
+  A design PR with open questions stays draft until they are answered.
+  Details: workspace `docs/walkthroughs.md`.
 - Size issues 0, 1, 2, 3, 5 or 8 by PRs, files and decisions needed from a
   person, not hours (HFL-1328). Bigger work is a parent issue that is split;
   its points are the sum of its children. No 13 or 21. At close, record
