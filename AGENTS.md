@@ -96,7 +96,9 @@ The essentials, in case you can't read it:
   `Walkthrough-screens: not needed: <reason>` (decided by Brandon,
   2026-12-17, HFL-1401). Answers come back through the page's Submit as
   decision entries, never copied by hand. A PR that contradicts a recorded
-  decision is a blocking finding and goes back to draft. Findings become
+  decision is a blocking finding and goes back to draft. Opus writes the
+  recommendations; for a foundational or large design Fable does, and Astra,
+  Neon or both challenge them (HFL-1754). Findings become
   Linear items the same day. The link goes at the end of the PR description.
   A design PR with open questions stays draft until they are answered.
   Details: workspace `docs/walkthroughs.md`.
@@ -167,6 +169,12 @@ The essentials, in case you can't read it:
 - A development or test GKE cluster is attached to your claim
   (`coord vm-attach`), torn down when you stop iterating on it, and gone by
   1 AM US Central (HFL-1102). Expect to find it deleted.
+- Before 1.0, the size of a rewrite is not a reason against the right design
+  (HFL-1775). Through mid-January 2027 design is completely flexible, and
+  mostly flexible from then until 1.0: recommend the correct design, and
+  don't count rewritten specs or code, breaking changes, retirements or a
+  reversed decision against it. Checks, signatures and merge rules still
+  apply.
 - Words: never call people "resources"; "ask" is only a verb, so write
   "request" or "question".
 - Repos record decisions, never quotes (HFL-1137). In specs, question files,
