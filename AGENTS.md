@@ -60,9 +60,10 @@ The essentials, in case you can't read it:
   before editing a section. Only high-cost contradictions block the gate;
   consolidation and lower-cost findings are comments (`docs/spectacle.md`).
 - Design-heavy work keeps an intent review page (intent, decisions so far,
-  open questions) from the start, opening with a primer (the question, one or
-  two named use cases, what is decided for each, which rows hold its open
-  questions). A PR carries a walkthrough record,
+  open questions) from the start, opening with an outline-first primer
+  (`mvp_outline`: primitives, how they interact, which MVP journey it serves;
+  then the question, one or two named use cases, what is decided for each,
+  which rows hold its open questions). A PR carries a walkthrough record,
   `walkthroughs/<ISSUE>-<slug>.json`, committed by its author before the PR
   is marked ready, only when it has an open decision for a person: questions
   with options in the record, a `questions/` or `asks/` file in the diff, or
@@ -71,7 +72,14 @@ The essentials, in case you can't read it:
   A PR with no open decision needs no record and gets no walkthrough page:
   the `walkthrough` status passes with `not needed: no open decision`, and
   the PR lists its choices in a short **Decisions made** section in its
-  description instead. CI runs no model: it only renders the record into the
+  description instead. Split questions into **MVP** (`section: "mvp"`, needed
+  to build an MVP journey, default for old records) and **Details**
+  (`section: "details"`); author proposes, Brandon can move a question
+  (HFL-1632). An unanswered detail is never dropped and never answered by an
+  agent: Brandon marks it set aside, the fold files a Linear issue in the
+  design's project and records it in the record, and the `walkthrough` status
+  passes when every MVP question is answered and every detail is answered or
+  set aside. CI runs no model: it only renders the record into the
   page (HFL-1239), and a ready PR with an open decision and no valid record
   gets a failing `walkthrough` status. The record holds what it does,
   pictures, decisions each with a concrete example, risks (always secrets and
