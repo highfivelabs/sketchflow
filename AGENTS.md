@@ -98,7 +98,8 @@ The essentials, in case you can't read it:
   decision entries, never copied by hand. A PR that contradicts a recorded
   decision is a blocking finding and goes back to draft. Opus writes the
   recommendations; for a foundational or large design Fable does, and Astra,
-  Neon or both challenge them (HFL-1754). Findings become
+  Neon or both challenge them (HFL-1754). Related designs are answered in one
+  session, across PRs (HFL-1783). Findings become
   Linear items the same day. The link goes at the end of the PR description.
   A design PR with open questions stays draft until they are answered.
   Details: workspace `docs/walkthroughs.md`.
