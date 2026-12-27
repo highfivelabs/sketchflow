@@ -99,10 +99,16 @@ The essentials, in case you can't read it:
   decision is a blocking finding and goes back to draft. Opus writes the
   recommendations; for a foundational or large design Fable does, and Astra,
   Neon or both challenge them (HFL-1754). Related designs are answered in one
-  session, across PRs (HFL-1783). Findings become
-  Linear items the same day. The link goes at the end of the PR description.
+  session, across PRs (HFL-1783). Findings go to
+  Linear the same day. The link goes at the end of the PR description.
   A design PR with open questions stays draft until they are answered.
   Details: workspace `docs/walkthroughs.md`.
+- Open items go to Linear within the hour, but file less (decided by Brandon,
+  2026-12-26): make a small fix in code the PR already changes there; add to
+  an open issue that covers it before creating one, and say why none did; one
+  issue per review, with a checklist (a finding needing its own decision or
+  owner gets its own); a merged PR closes what it finishes, with a comment on
+  anything left. Always record security findings and what waits on a person.
 - Size issues 0, 1, 2, 3, 5 or 8 by PRs, files and decisions needed from a
   person, not hours (HFL-1328). Bigger work is a parent issue that is split;
   its points are the sum of its children. No 13 or 21. At close, record
@@ -111,7 +117,8 @@ The essentials, in case you can't read it:
 - Give every issue a size, a project and a milestone when you create or claim
   it (HFL-1736). An issue in the product's MVP project is in the MVP: add work
   it turns out to need the same day, and leave taking issues out to a person.
-  Report measured progress, never a duration estimate or a forecast date.
+  Report measured progress, never a duration estimate or a forecast date, and
+  the MVP's open issues beside the full total, never one alone.
   Details: workspace `docs/coord-and-linear.md`.
 - Push back with evidence, and pressure-test ideas; don't defer (HFL-1172,
   HFL-1338). Agreement comes from evidence, never from who said it. Don't
